@@ -1,0 +1,7 @@
+{% if site.data.link_notes and site.data.link_notes != empty %}
+  <!-- Link notes: inline expansions for links listed in _data/link_notes.yml -->
+  <script type="application/json" id="link-notes-data" data-img-base="{{ '/assets/img/' | relative_url }}">
+    {{ site.data.link_notes | jsonify }}
+  </script>
+  <script defer src="{{ '/assets/js/link_notes.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

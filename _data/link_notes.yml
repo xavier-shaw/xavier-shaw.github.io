@@ -1,0 +1,59 @@
+# Link notes: optional inline expansions for links on the homepage.
+#
+# Any <a href> on the page whose URL matches `url` (trailing slash ignored)
+# gets a second underline style and, when clicked, unfolds a note below its
+# paragraph instead of navigating. Links not listed here behave as usual.
+# A link with several notes gets left/right arrows and a counter.
+# Clicking a note's photo opens it full size.
+#
+# Per link:
+#   url    (required) the link's href, exactly as written in the markdown
+#   visit  (optional) label for the outbound button; default "Visit"
+#   notes  (required) one or more of:
+#     image  (optional) file under assets/img/
+#     alt    (optional) alt text for the image
+#     title  (optional) first line of the note
+#     text   (optional) one or two sentences; for several lines write
+#              text: |
+#                first line
+#                second line
+
+- url: https://uist.acm.org/2026/
+  visit: Conference site
+  notes:
+    - image: notes/uist2026-eunice.jpg
+      alt: Yuwei Xiao and Eunice Jun standing beside the UIST 2026 sign in Detroit
+      title: UIST 2026 · Detroit
+      text: With my advisor Eunice.
+    - image: notes/uist2026-ben.jpg
+      alt: Yuwei Xiao and Ben Shneiderman at UIST 2026
+      title: UIST 2026 · Detroit
+      text: With Ben Shneiderman.
+
+- url: https://ieeevis.org/year/2026/welcome
+  visit: Conference site
+  notes:
+    - image: notes/vis2026-poster.jpg
+      alt: Yuwei Xiao presenting the poster "Compiled Design, Verified Prose" at VIS 2026
+      title: VIS 2026 · Boston
+      text: Presenting our poster.
+
+- url: https://www.sustech.edu.cn/en/
+  visit: SUSTech's website
+  notes:
+    - image: notes/sustech-graduation.jpg
+      alt: Yuwei Xiao and three roommates in graduation gowns in front of the SUSTech 2024 commencement backdrop
+      title: SUSTech · Shenzhen
+      text: |
+        Graduation day with my roommates, June 2024.
+        From left: me, Zhengrui, Zixiao, Quanzhi.
+
+- url: https://www.haojianj.in
+  visit: Haojian's homepage
+  notes:
+    - image: notes/ucsd-lab.jpg
+      alt: Six lab members standing in a row in a meeting room at UCSD
+      title: Haojian's lab · UCSD
+      text: | 
+        With lab members at UCSD.
+        From left: Jinhe, Qiyu, Haojian, me, Longxuan, Tony.

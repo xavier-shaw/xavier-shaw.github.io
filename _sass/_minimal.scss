@@ -17,6 +17,7 @@ $font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --accent-soft: rgba(15, 110, 110, 0.08);
   --accent-line: rgba(15, 110, 110, 0.25);
   --link-line: #d9d5cc;
+  --link-under: rgba(15, 110, 110, 0.4); // the 2px underline shared by bio and news links
   --thumb-bg: #ffffff;
   --dot-idle: #b8b3a8;
 }
@@ -34,6 +35,7 @@ html[data-theme="dark"] {
   --accent-soft: rgba(108, 195, 187, 0.1);
   --accent-line: rgba(108, 195, 187, 0.35);
   --link-line: #45423c;
+  --link-under: rgba(108, 195, 187, 0.45);
   --thumb-bg: #f4f2ee;
   --dot-idle: #5c5850;
 }
@@ -366,12 +368,14 @@ footer.fixed-bottom {
 
     a {
       font-weight: 500;
-      border-bottom: 1px solid var(--accent-line);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--link-under);
+      text-underline-offset: 5px;
 
       &:hover {
-        text-decoration: none;
         color: var(--accent);
-        border-bottom-color: currentColor;
+        text-decoration-color: currentColor;
       }
     }
 
@@ -490,12 +494,214 @@ footer.fixed-bottom {
   }
 
   a {
-    border-bottom: 1px solid var(--link-line);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--link-under);
+    text-underline-offset: 5px;
 
     &:hover {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* Link notes --------------------------------------------------------------- */
+// Links listed in _data/link_notes.yml unfold a note below their paragraph
+// instead of navigating (assets/js/link_notes.js). They share the plain
+// link's underline exactly, but theirs is dashed and ends in a small chevron.
+
+.about a.link-note,
+.news-list a.link-note {
+  text-decoration-style: dashed;
+  cursor: pointer;
+
+  // The chevron flips when the note is open.
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 1px 2px 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.7;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    vertical-align: middle;
+  }
+
+  &[aria-expanded="true"] {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+
+    &::after {
+      transform: rotate(-135deg);
+      margin-bottom: -2px;
+    }
+  }
+}
+
+.link-note-panel {
+  display: flex;
+  gap: 16px;
+  align-items: stretch; // body matches the photo's height so the footer can sit on its bottom edge
+  margin: 10px 0 6px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--accent);
+  animation: link-note-in 0.22s ease both;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // The photo is a button: click opens it full size.
+  .link-note-figure {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: 200px;
+    max-width: 45%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 8px;
+    cursor: zoom-in;
+    line-height: 0;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &:hover img {
+      opacity: 0.92;
+    }
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .link-note-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--global-text-color);
+  }
+
+  .link-note-title {
+    font-family: $font-serif;
+    font-size: 17px;
+    color: var(--global-text-color);
+  }
+
+  .link-note-text {
+    color: var(--global-text-color-light);
+    white-space: pre-line; // newlines in the YAML text become line breaks
+  }
+
+  .link-note-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 4px;
+    font-size: 13px;
+
+    a,
+    button {
+      font: inherit;
+      font-weight: 500;
+      border: 0;
+      border-bottom: 0;
+      background: none;
+      padding: 0;
+      color: var(--accent);
+      cursor: pointer;
       text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+    }
+
+    button {
+      color: var(--global-text-color-light);
+    }
+  }
+
+  // Third row: prev / next (links with several notes), then Close.
+  .link-note-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto; // pushed to the bottom, level with the photo
+    padding-top: 6px;
+  }
+
+  .link-note-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  // Bare icons: the 28px box is only the hit area.
+  .link-note-arrow,
+  .link-note-close {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: none;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+    padding: 0;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
       color: var(--accent);
     }
+  }
+
+  .link-note-counter {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-text-color-light);
+    min-width: 34px;
+    text-align: center;
+  }
+}
+
+// The news row is a grid; the panel lives inside the text cell.
+.news-list .news-text {
+  display: block;
+}
+
+@keyframes link-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -789,26 +995,18 @@ footer.fixed-bottom {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #3f3c37;
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.25s ease;
 
-  // The visible chip is smaller than the 44px hit area.
-  &::before {
-    content: "";
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: rgba(250, 249, 246, 0.5);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
-
+  // Bare chevron over the photo; a soft shadow keeps it legible on light areas.
   svg {
     position: relative;
-    opacity: 0.7;
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
     transition: opacity 0.15s ease;
   }
 
@@ -1104,6 +1302,15 @@ button.action-btn {
   .news-list li {
     grid-template-columns: 72px 16px minmax(0, 1fr);
     column-gap: 10px;
+  }
+
+  .link-note-panel {
+    flex-direction: column;
+
+    .link-note-figure {
+      width: 100%;
+      max-width: 100%;
+    }
   }
 
   .project-card {
