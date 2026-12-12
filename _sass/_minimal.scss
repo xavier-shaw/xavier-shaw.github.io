@@ -509,37 +509,92 @@ footer.fixed-bottom {
 
 /* Link notes --------------------------------------------------------------- */
 // Links listed in _data/link_notes.yml unfold a note below their paragraph
-// instead of navigating (assets/js/link_notes.js). They share the plain
-// link's underline exactly, but theirs is dashed and ends in a small chevron.
+// instead of navigating (assets/js/link_notes.js). They keep the plain link's
+// solid underline; a small camera right after the link says there is a photo
+// note: outlined while closed, filled while open.
 
 .about a.link-note,
 .news-list a.link-note {
-  text-decoration-style: dashed;
   cursor: pointer;
+  transition: -webkit-text-stroke-width 0.15s ease;
 
-  // The chevron flips when the note is open.
-  &::after {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin: 0 1px 2px 5px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    opacity: 0.7;
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-    vertical-align: middle;
+  // Hover (on the link or its camera) and open: the text reads bolder.
+  // A thin stroke thickens the glyphs without changing their advance width,
+  // unlike font-weight, so nothing on the line moves.
+  &:hover,
+  &:has(+ .link-note-mark:hover),
+  &[aria-expanded="true"] {
+    -webkit-text-stroke: 0.4px currentColor;
   }
 
+  // Open: only the underlined text is highlighted, not the mark after it.
   &[aria-expanded="true"] {
     color: var(--accent);
     text-decoration-color: currentColor;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 1px 3px;
+    margin: 0 -3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
 
-    &::after {
-      transform: rotate(-135deg);
-      margin-bottom: -2px;
+.link-note-mark {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 5px;
+  vertical-align: middle;
+  position: relative;
+  top: -0.08em; // centre on the text's capitals rather than its x-height
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    transition: transform 0.15s ease;
+  }
+
+  .cam-body,
+  .cam-lens {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: fill 0.15s ease, stroke-width 0.15s ease;
+  }
+
+  // Hover and open: the camera grows a little and its line thickens.
+  // transform leaves its layout box alone, so the text doesn't shift.
+  &:hover,
+  a.link-note:hover + &,
+  a.link-note[aria-expanded="true"] + & {
+    color: var(--accent);
+
+    svg {
+      transform: scale(1.15);
     }
+
+    .cam-body,
+    .cam-lens {
+      stroke-width: 1.8;
+    }
+  }
+}
+
+// Open: the camera fills in, with the lens cut out in the page colour.
+a.link-note[aria-expanded="true"] + .link-note-mark {
+
+  .cam-body {
+    fill: currentColor;
+  }
+
+  .cam-lens {
+    fill: var(--global-bg-color);
+    stroke: none;
   }
 }
 
@@ -567,6 +622,7 @@ footer.fixed-bottom {
     border: 0;
     background: none;
     border-radius: 8px;
+    overflow: hidden; // crops the hover zoom to the photo's frame
     cursor: zoom-in;
     line-height: 0;
 
@@ -579,8 +635,10 @@ footer.fixed-bottom {
       outline-offset: 2px;
     }
 
+    // Same hover zoom as the research figures, a touch stronger
+    // because this photo is much smaller.
     &:hover img {
-      opacity: 0.92;
+      transform: scale(1.04);
     }
   }
 
@@ -589,6 +647,7 @@ footer.fixed-bottom {
     height: auto;
     border-radius: 8px;
     display: block;
+    transition: transform 0.25s ease;
   }
 
   .link-note-body {

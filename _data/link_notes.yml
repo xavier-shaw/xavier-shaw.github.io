@@ -38,6 +38,26 @@
       title: VIS 2026 · Boston
       text: Presenting our poster.
 
+- url: https://chi2026.acm.org/
+  visit: Conference site
+  notes:
+    - image: notes/chi2026-eunice-talk.jpg
+      alt: Eunice Jun at the podium in front of the PriorWeaver title slide at CHI 2026
+      title: CHI 2026 · Barcelona
+      text: My advisor Eunice presenting our PriorWeaver paper.
+    - image: notes/chi2026-eunice-takeaways.jpg
+      alt: Eunice Jun presenting the PriorWeaver takeaways slide with a QR code to the demo at CHI 2026
+      title: CHI 2026 · Barcelona
+      text: My advisor Eunice presenting our PriorWeaver paper.
+
+- url: https://uist.acm.org/2025/
+  visit: Conference site
+  notes:
+    - image: notes/uist2025-demo.jpg
+      alt: Ollie demonstrating ReadFlect on a monitor to two visitors in front of the poster at UIST 2025
+      title: UIST 2025 · Busan
+      text: Ollie presenting our ReadFlect demo.
+
 - url: https://www.sustech.edu.cn/en/
   visit: SUSTech's website
   notes:

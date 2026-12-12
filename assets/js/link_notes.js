@@ -4,6 +4,10 @@
 // full size in the same lightbox the paper figures use. Everything else
 // is left alone: modifier-clicks and middle-clicks still open the URL,
 // and the note carries an explicit outbound link.
+//
+// Each note link is followed by a small camera: outlined while the note is
+// closed, filled while it is open. The camera sits outside the link so the
+// open link's highlight covers only the underlined text.
 (function () {
   "use strict";
 
@@ -21,6 +25,14 @@
   const imgBase = dataEl.dataset.imgBase || "/assets/img/";
   const scope = document.querySelector(".about") || document.body;
   const open = { link: null, panel: null };
+  const CAMERA_BODY =
+    "M4 6.5h2.4l1.4-2h4.4l1.4 2H16a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 16 16H4" +
+    "a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 4 6.5z";
+  const CAMERA =
+    '<svg viewBox="0 0 20 20" aria-hidden="true">' +
+    '<path class="cam-body" d="' + CAMERA_BODY + '"/>' +
+    '<circle class="cam-lens" cx="10" cy="11" r="2.6"/></svg>';
+
 
   function normalize(url) {
     return String(url || "")
@@ -216,6 +228,16 @@
     link.classList.add("link-note");
     link.setAttribute("aria-expanded", "false");
     link.setAttribute("aria-controls", id);
+
+    // The camera is a second click target for the mouse; the link itself
+    // carries aria-expanded, so the camera stays out of the tab order and
+    // the accessibility tree. CSS fills it from the link's aria-expanded.
+    const mark = el("span", "link-note-mark");
+    mark.setAttribute("aria-hidden", "true");
+    mark.innerHTML = CAMERA;
+    link.insertAdjacentElement("afterend", mark);
+    mark.addEventListener("click", () => setOpen(link, panel, panel.hidden));
+
     place(link, panel);
 
     link.addEventListener("click", (e) => {
